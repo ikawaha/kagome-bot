@@ -19,6 +19,14 @@ $ SLACK_APP_TOKEN=<app-level-token> SLACK_BOT_TOKEN=<bot-token> kagome-bot
 
 When positional arguments are provided, they take precedence over `SLACK_APP_TOKEN` and `SLACK_BOT_TOKEN`.
 
+To enable debug logging, set `KAGOME_BOT_DEBUG` to `true` or `1`. Debug logging is off by default.
+
+```
+$ KAGOME_BOT_DEBUG=true kagome-bot <app-level-token> <bot-token>
+```
+
+Note that debug logs contain the messages the bot receives, so take care where you store or share them.
+
 The required tokens and permissions are:
 
 * app-level token (enable socket mode)
