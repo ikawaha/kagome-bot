@@ -13,7 +13,11 @@ kagome-bot is a slack bot which tokenizes a sentence and uploads it's lattice im
 ```
 $ go install github.com/ikawaha/kagome-bot
 $ kagome-bot <app-level-token> <bot-token>
+# or pass tokens via environment variables (recommended to avoid exposing tokens in process listings)
+$ SLACK_APP_TOKEN=<app-level-token> SLACK_BOT_TOKEN=<bot-token> kagome-bot
 ```
+
+When positional arguments are provided, they take precedence over `SLACK_APP_TOKEN` and `SLACK_BOT_TOKEN`.
 
 The required tokens and permissions are:
 
