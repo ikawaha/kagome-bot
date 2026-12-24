@@ -93,3 +93,35 @@ func TestResolveTokens(t *testing.T) {
 		})
 	}
 }
+
+func TestResolveDebug(t *testing.T) {
+	tests := []struct {
+		value   string
+		want    bool
+		wantErr bool
+	}{
+		{value: "", want: false},
+		{value: "1", want: true},
+		{value: "true", want: true},
+		{value: "0", want: false},
+		{value: "false", want: false},
+		{value: "yes", wantErr: true},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.value, func(t *testing.T) {
+			got, err := resolveDebug(func(k string) string {
+				if k != envDebug {
+					t.Fatalf("unexpected env key: %q", k)
+				}
+				return tc.value
+			})
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("got error %v, wantErr %v", err, tc.wantErr)
+			}
+			if got != tc.want {
+				t.Fatalf("got %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
