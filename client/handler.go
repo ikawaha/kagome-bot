@@ -19,7 +19,9 @@ func newMessageTokenizeHandlerFunc(ctx context.Context, botID string) socketmode
 			client.Debugf("skipped Envelope: %v", event)
 			return
 		}
-		client.Ack(*event.Request)
+		if err := client.Ack(*event.Request); err != nil {
+			log.Printf("failed to acknowledge event: %v", err)
+		}
 		p, ok := eventPayload.InnerEvent.Data.(*slackevents.MessageEvent)
 		if !ok {
 			client.Debugf("skipped Payload Event: %v", event)
@@ -54,7 +56,9 @@ func newSlashCommandTokenizeHandlerFunc(ctx context.Context) socketmode.Socketmo
 		if !ok {
 			client.Debugf("skipped command: %v", event)
 		}
-		client.Ack(*event.Request)
+		if err := client.Ack(*event.Request); err != nil {
+			log.Printf("failed to acknowledge event: %v", err)
+		}
 		dict := getDictType(ev.Command)
 		cmd := fmt.Sprintf("%v %v", ev.Command, ev.Text)
 		if _, _, err := client.PostMessage(ev.ChannelID, slack.MsgOptionText(cmd, false)); err != nil {
@@ -98,7 +102,7 @@ func postTokenizeResult(ctx context.Context, client *socketmode.Client, txt stri
 		log.Printf("post message failed, msg: %s, %v", txt, err)
 		return
 	}
-	if _, err = client.UploadFileV2Context(ctx, slack.UploadFileV2Parameters{
+	if _, err = client.UploadFileContext(ctx, slack.UploadFileParameters{
 		FileSize:        resp.image.Len(),
 		Reader:          resp.image,
 		Filename:        imageFileName(),
