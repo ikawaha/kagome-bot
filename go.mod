@@ -8,7 +8,7 @@ require (
 	github.com/ikawaha/kagome-dict/ipa v1.2.7
 	github.com/ikawaha/kagome-dict/uni v1.2.7
 	github.com/ikawaha/kagome/v2 v2.11.1
-	github.com/slack-go/slack v0.23.1
+	github.com/slack-go/slack v0.36.0
 )
 
 require github.com/gorilla/websocket v1.5.3 // indirect
